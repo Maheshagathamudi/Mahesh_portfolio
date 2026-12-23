@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-const { title = "Agathamudi Mahesh | Software Engineer" } = Astro.props;
+const { title = "Agathamudi Mahesh | Python & Software Developer" } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -8,8 +8,11 @@ const { title = "Agathamudi Mahesh | Software Engineer" } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Agathamudi Mahesh builds software, cloud infrastructure, and automation with Python, AWS, Docker, and CI/CD." />
+    <meta name="description" content="Portfolio of Agathamudi Mahesh, a 2025 CSE graduate focusing on Python, FastAPI, full-stack applications, data analysis, and applied AI." />
     <title>{title}</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content="Explore Python APIs, full-stack projects, and applied ML and data analysis projects." />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Prevent flash of wrong theme -->
     <script is:inline>
