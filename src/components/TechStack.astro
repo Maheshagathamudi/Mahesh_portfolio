@@ -1,155 +1,29 @@
 ---
-const row1 = [
-  { name: "Python", icon: "python.svg" },
-  { name: "JavaScript", icon: "javascript.svg" },
-  { name: "TypeScript", icon: "typescript.svg" },
-  { name: "HTML5", icon: "html5.svg" },
-  { name: "CSS3", icon: "css3.svg" },
-  { name: "React", icon: "react.svg" },
+const areas = [
+  { area: "Backend", tools: "Python, FastAPI, Java, Spring Boot, Node.js, Express" },
+  { area: "Frontend", tools: "JavaScript, TypeScript, React, Astro, HTML, CSS" },
+  { area: "Data", tools: "SQL, PostgreSQL, MySQL, MongoDB, Redis, Pandas" },
+  { area: "Testing & delivery", tools: "Pytest, Docker Compose, Git, GitHub Actions" },
 ];
-
-const row2 = [
-  { name: "Node.js", icon: "nodejs.svg" },
-  { name: "FastAPI", icon: "fastapi.svg" },
-  { name: "Scikit-learn", icon: "scikitlearn.svg" },
-  { name: "NumPy", icon: "numpy.svg" },
-];
-
-const row3 = [
-  { name: "Pandas", icon: "pandas.svg" },
-  { name: "MySQL", icon: "mysql.svg" },
-  { name: "PostgreSQL", icon: "postgresql.svg" },
-  { name: "MongoDB", icon: "mongodb.svg" },
-  { name: "Redis", icon: "redis.svg" },
-  { name: "Docker", icon: "docker.svg" },
-  { name: "Git", icon: "git.svg" },
-  { name: "GitHub", icon: "github.svg" },
-];
-
-const deduplicate = (arr) => {
-  const seen = new Set();
-  return arr.filter((item) => {
-    const duplicate = seen.has(item.name);
-    seen.add(item.name);
-    return !duplicate;
-  });
-};
-
-const uniqueRow1 = deduplicate(row1);
-const uniqueRow2 = deduplicate(row2);
-const uniqueRow3 = deduplicate(row3);
 ---
 
-<section class="section skills-marquee-section" data-animate="fade-up" id="tech">
-  <h2 class="section-title">Project <span class="highlight">Tech Stack</span></h2>
-  
-  <div class="skills-marquee-container">
-    <!-- Row 1: Left to Right -->
-    <div class="marquee-row ltr">
-      <div class="marquee-track">
-        {uniqueRow1.map((skill) => (
-          <div class="skill-card">
-            <div class="skill-icon-wrapper">
-              <img
-                src={`/icons/${skill.icon}`}
-                alt={skill.name}
-                width="32"
-                height="32"
-                loading="lazy"
-              />
-            </div>
-            <span class="skill-name">{skill.name}</span>
-          </div>
-        ))}
+<section class="section skills-list" id="tech" aria-labelledby="skills-title">
+  <h2 class="section-title" id="skills-title">Tools I use</h2>
+  <dl>
+    {areas.map(({ area, tools }) => (
+      <div>
+        <dt>{area}</dt>
+        <dd>{tools}</dd>
       </div>
-      <div class="marquee-track" aria-hidden="true">
-        {uniqueRow1.map((skill) => (
-          <div class="skill-card">
-            <div class="skill-icon-wrapper">
-              <img
-                src={`/icons/${skill.icon}`}
-                alt={skill.name}
-                width="32"
-                height="32"
-                loading="lazy"
-              />
-            </div>
-            <span class="skill-name">{skill.name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Row 2: Right to Left -->
-    <div class="marquee-row rtl">
-      <div class="marquee-track">
-        {uniqueRow2.map((skill) => (
-          <div class="skill-card">
-            <div class="skill-icon-wrapper">
-              <img
-                src={`/icons/${skill.icon}`}
-                alt={skill.name}
-                width="32"
-                height="32"
-                loading="lazy"
-              />
-            </div>
-            <span class="skill-name">{skill.name}</span>
-          </div>
-        ))}
-      </div>
-      <div class="marquee-track" aria-hidden="true">
-        {uniqueRow2.map((skill) => (
-          <div class="skill-card">
-            <div class="skill-icon-wrapper">
-              <img
-                src={`/icons/${skill.icon}`}
-                alt={skill.name}
-                width="32"
-                height="32"
-                loading="lazy"
-              />
-            </div>
-            <span class="skill-name">{skill.name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <!-- Row 3: Left to Right -->
-    <div class="marquee-row ltr">
-      <div class="marquee-track">
-        {uniqueRow3.map((skill) => (
-          <div class="skill-card">
-            <div class="skill-icon-wrapper">
-              <img
-                src={`/icons/${skill.icon}`}
-                alt={skill.name}
-                width="32"
-                height="32"
-                loading="lazy"
-              />
-            </div>
-            <span class="skill-name">{skill.name}</span>
-          </div>
-        ))}
-      </div>
-      <div class="marquee-track" aria-hidden="true">
-        {uniqueRow3.map((skill) => (
-          <div class="skill-card">
-            <div class="skill-icon-wrapper">
-              <img
-                src={`/icons/${skill.icon}`}
-                alt={skill.name}
-                width="32"
-                height="32"
-                loading="lazy"
-              />
-            </div>
-            <span class="skill-name">{skill.name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  </div>
+    ))}
+  </dl>
 </section>
+
+<style>
+  .skills-list { padding: clamp(2rem, 4vw, 4rem) clamp(1.1rem, 4vw, 3rem); }
+  h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+  dl > div { display: grid; gap: .35rem; grid-template-columns: minmax(11rem, 25%) 1fr; padding-block: 1.2rem; border-top: 1px solid var(--border-color); }
+  dt { font-weight: 600; color: var(--accent); }
+  dd { color: var(--text-secondary); line-height: 1.75; }
+  @media (max-width: 640px) { dl > div { grid-template-columns: 1fr; } }
+</style>

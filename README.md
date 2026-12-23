@@ -1,8 +1,10 @@
 # Agathamudi Mahesh — Software Developer Portfolio
 
-A personal portfolio for a 2025 Computer Science graduate pursuing entry-level software development, Python development, and applied AI roles. Built with Astro, TypeScript, and CSS.
+I’m Agathamudi Mahesh, a 2025 Computer Science graduate looking for entry-level software development roles. I work on web applications with Python, Java and JavaScript. This site uses Astro, TypeScript and CSS.
 
 **Portfolio:** [mahesh-portfolio-beta-seven.vercel.app](https://mahesh-portfolio-beta-seven.vercel.app)
+
+[Try the interactive payment example](https://mahesh-portfolio-beta-seven.vercel.app/#risk-demo). Toggle three signals to see why the rules approve, flag or decline a fictional transaction. The example runs entirely in the browser.
 
 ## Featured projects
 
@@ -11,6 +13,7 @@ A personal portfolio for a 2025 Computer Science graduate pursuing entry-level s
 | [Support Ticket Management System](https://github.com/Maheshagathamudi/smart-support-ticket-management-system) | Python, FastAPI, PostgreSQL, JWT, Celery, Redis |
 | [Real-Time Fraud Detection Engine](https://github.com/Maheshagathamudi/fraud-detection-project) | Python, risk rules, optional ML, React, persistence; synthetic data only |
 | [ExpenseIQ](https://github.com/Maheshagathamudi/ExpenseIQ) | React, Express, MongoDB, CSV import and spending summaries |
+| [Multi-Restaurant Ordering](https://github.com/Maheshagathamudi/Multi-Restaurant-Management-System) | Java, Spring Boot, MySQL and React |
 | [Market Sentiment vs Trader Behavior](https://github.com/Maheshagathamudi/Market-Sentiment-vs-Trader-Behavior) | Python, Pandas, Seaborn, Jupyter |
 
 More work is available on [GitHub](https://github.com/Maheshagathamudi). See each repository for setup instructions and project-specific limitations.
@@ -18,7 +21,8 @@ More work is available on [GitHub](https://github.com/Maheshagathamudi). See eac
 ## Portfolio features
 
 - Responsive project grid with accessible source and demo links.
-- Technology tags drawn from the showcased projects.
+- Direct links to the Python rules, ticket alert logic, order controller, sample transactions and analysis notebook.
+- Keyboard-accessible controls and reduced motion support.
 - Dark/light theme and downloadable resume.
 - Contact form and professional contact links.
 
@@ -47,6 +51,7 @@ The static build is generated in `dist/`. Vercel can detect Astro automatically;
 ## Updating content
 
 - `src/data/portfolio.ts` — profile, featured projects, project links.
+- `src/components/RiskDemo.astro` — browser example. If the Python defaults change, update this example to match [the rules](https://github.com/Maheshagathamudi/fraud-detection-project/blob/main/backend/app/rules/engine.py), [thresholds](https://github.com/Maheshagathamudi/fraud-detection-project/blob/main/backend/app/core/config.py) and [scoring](https://github.com/Maheshagathamudi/fraud-detection-project/blob/main/backend/app/services/scoring.py).
 - `src/components/TechStack.astro` — technology list.
 - `public/Mahesh_Resume.pdf` — resume.
 - `public/projects/` — project artwork.

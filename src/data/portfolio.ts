@@ -7,8 +7,8 @@ export const profile = {
   initials: "AM",
   role: "Entry-level Software Developer",
   tagline: "Open to entry-level roles",
-  bio: "2025 Computer Science graduate interested in Python development, software engineering, and applied AI.",
-  description: "My portfolio focuses on Python APIs, database-backed applications, full-stack dashboards and data analysis. I am currently learning how to build practical applications with LLM APIs.",
+  bio: "2025 Computer Science graduate based in India. I work with Python, Java and JavaScript.",
+  description: "I build APIs and web interfaces for everyday tasks, from tracking a support ticket to managing orders across restaurants.",
   email: "maheshagathamudi@gmail.com",
   location: "India",
   github: "https://github.com/Maheshagathamudi",
@@ -20,53 +20,87 @@ export const profile = {
 
 export const projects = [
   {
-    id: 1,
-    title: "Smart Support Ticket Management System",
-    description:
-      "Role-based customer support desk with ticket assignment, conversations, admin reports, JWT authentication, and background SLA jobs in Docker Compose.",
-    tags: ["Python", "FastAPI", "PostgreSQL", "Redis", "Celery"],
-    category: "web",
-    github: "https://github.com/Maheshagathamudi/smart-support-ticket-management-system",
-    live: "https://smart-support-ticket-management-system.onrender.com",
-    image: "/projects/support-ticket-system.svg",
+    "id": 8,
+    "title": "Real-Time Fraud Detection Engine",
+    "description": "A FastAPI service scores each payment and records the rules behind its decision. A React dashboard shows which transactions need review.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "Redis"
+    ],
+    "category": "backend",
+    "github": "https://github.com/Maheshagathamudi/fraud-detection-project",
+    "live": "https://mahesh-fraud-engine-dashboard.onrender.com",
+    "image": "/projects/fraud-detection.svg"
   },
   {
-    id: 8,
-    title: "Real-Time Fraud Detection Engine",
-    description:
-      "This API flags large or frequent transactions and handles retries without creating duplicate decisions. The optional ML workflow uses synthetic data.",
-    tags: ["Python", "FastAPI", "React", "PostgreSQL", "Redis"],
-    category: "ai",
-    github: "https://github.com/Maheshagathamudi/fraud-detection-project",
-    live: "https://mahesh-fraud-engine-dashboard.onrender.com",
-    image: "/projects/fraud-detection.svg",
+    "id": 1,
+    "title": "Support Ticket System",
+    "description": "Customers open tickets, admins assign them and agents follow up. A background job checks overdue tickets and skips alerts it has already recorded.",
+    "tags": [
+      "FastAPI",
+      "PostgreSQL",
+      "Celery",
+      "Redis"
+    ],
+    "category": "web",
+    "github": "https://github.com/Maheshagathamudi/smart-support-ticket-management-system",
+    "live": "https://smart-support-ticket-management-system.onrender.com",
+    "image": "/projects/support-ticket-system.svg",
+    "detailPath": "blob/main/app/tasks/sla.py",
+    "detailLabel": "Alert logic"
   },
   {
-    id: 2,
-    title: "ExpenseIQ — Personal Finance Dashboard",
-    description:
-      "Import transactions from CSV files, set monthly budgets and see how spending breaks down by category.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "CSV"],
-    category: "web",
-    github: "https://github.com/Maheshagathamudi/ExpenseIQ",
-    live: "https://expense-iq-green.vercel.app",
-    image: "/projects/expenseiq.png",
+    "id": 2,
+    "title": "ExpenseIQ",
+    "description": "Import a CSV and see how spending compares with each monthly budget. The dashboard flags categories that reach 80% of their limit.",
+    "tags": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "category": "web",
+    "github": "https://github.com/Maheshagathamudi/ExpenseIQ",
+    "live": "https://expense-iq-green.vercel.app",
+    "image": "/projects/expenseiq.png",
+    "detailPath": "blob/main/examples/transactions.csv",
+    "detailLabel": "Sample CSV"
   },
   {
-    id: 4,
-    title: "Market Sentiment vs Trader Behavior",
-    description:
-      "Exploratory analysis of historical trading records and the Fear-Greed Index using Python notebooks, data cleaning, and visualizations.",
-    tags: ["Python", "Pandas", "Matplotlib", "Seaborn", "Jupyter"],
-    category: "data-science",
-    github: "https://github.com/Maheshagathamudi/Market-Sentiment-vs-Trader-Behavior",
-    live: "",
-    image: "/projects/sentiment.png",
+    "id": 5,
+    "title": "Multi-Restaurant Ordering",
+    "description": "A React storefront connects to a Java API. Customers place orders, restaurants manage them and delivery staff update the status.",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "MySQL"
+    ],
+    "category": "web",
+    "github": "https://github.com/Maheshagathamudi/Multi-Restaurant-Management-System",
+    "live": "",
+    "image": "",
+    "detailPath": "blob/main/online-food-multivendor-backend-master/src/main/java/com/onlinefood/controller/OrderController.java",
+    "detailLabel": "Order API"
   },
-];
-
-export const stats = [
-  { value: "2025", label: "CSE Graduate" },
-  { value: String(projects.length), label: "Featured Projects" },
-  { value: "Python", label: "Development Focus" },
+  {
+    "id": 4,
+    "title": "Market Sentiment & Trading Activity",
+    "description": "A Python notebook aligns trades with daily sentiment readings and compares activity, volume and outcomes. The saved charts are available without the original datasets.",
+    "tags": [
+      "Python",
+      "Pandas",
+      "Matplotlib",
+      "Seaborn"
+    ],
+    "category": "data-science",
+    "github": "https://github.com/Maheshagathamudi/Market-Sentiment-vs-Trader-Behavior",
+    "live": "",
+    "image": "/projects/sentiment.png",
+    "detailPath": "blob/master/notebook_1.ipynb",
+    "detailLabel": "Notebook"
+  }
 ];

@@ -1,5 +1,5 @@
 ---
-import { profile, stats } from "../data/portfolio";
+import { profile } from "../data/portfolio";
 import { ArrowRight, FileText } from "lucide-astro";
 ---
 
@@ -10,14 +10,14 @@ import { ArrowRight, FileText } from "lucide-astro";
 
   <!-- LEFT: Profile Card Column -->
   <div class="showcase-left">
-    <div class="profile-card" data-animate="fade-right">
+    <div class="profile-card">
       <!-- Rectangular Photo Area at Top -->
       <div class="card-photo">
-        <img src="/Mahesh.png" alt="Agathamudi Mahesh" />
+        <img src="/Mahesh.png" alt="Agathamudi Mahesh" width="500" height="500" fetchpriority="high" />
       </div>
 
       <div class="card-body">
-        <h2>Agathamudi Mahesh</h2>
+        <h2>{profile.name}</h2>
         <span class="badge-status">{profile.tagline}</span>
 
         <p class="bio">{profile.bio}</p>
@@ -53,10 +53,9 @@ import { ArrowRight, FileText } from "lucide-astro";
   <div class="showcase-right">
     <!-- Part 1: Hero Content -->
     <div class="hero-content">
-      <div class="hero-text" data-animate="fade-up">
-        <h1>
-          Python <span>Developer</span>
-        </h1>
+      <div class="hero-text">
+        <h1>Software <span>Developer</span></h1>
+        <p class="hero-description">{profile.description}</p>
       </div>
 
       <!-- CTAs -->
@@ -72,77 +71,13 @@ import { ArrowRight, FileText } from "lucide-astro";
         </a>
       </div>
 
-      <!-- Stats -->
-      <div class="hero-stats" data-animate="fade-up">
-        {stats.map((stat) => (
-          <div class="stat-item">
-            <h3>{stat.value}</h3>
-            <p>{stat.label}</p>
-          </div>
-        ))}
-      </div>
-
-      <!-- Floating Dynamic Badges with Icons -->
-      <div class="floating-badges" data-animate="fade-up">
-        <div class="badge-pill large">
-          <img src="/icons/python.svg" alt="" width="16" height="16" style="margin-right:8px; vertical-align:-2px; display:inline-block;" />
-          Python & Backend Development
-        </div>
-        <div class="badge-pill large accent-alt">
-          <img src="/icons/react.svg" alt="React" width="16" height="16" style="margin-right:8px; vertical-align:-2px; display:inline-block;" />
-          Full-Stack Development
-        </div>
-
-        <div class="badge-pill small-pills">
-          <span><img src="/icons/python.svg" alt="Python" width="14" height="14" style="margin-right:6px; vertical-align:-2px; display:inline-block;" /> Python</span>
-          <span><img src="/icons/fastapi.svg" alt="FastAPI" width="14" height="14" style="margin-right:6px; vertical-align:-2px; display:inline-block;" /> FastAPI</span>
-          <span><img src="/icons/docker.svg" alt="Docker" width="14" height="14" style="margin-right:6px; vertical-align:-2px; display:inline-block;" /> Docker</span>
-          <span><img src="/icons/postgresql.svg" alt="" width="14" height="14" style="margin-right:6px; vertical-align:-2px; display:inline-block;" /> SQL</span>
-          <span><img src="/icons/postgresql.svg" alt="PostgreSQL" width="14" height="14" style="margin-right:6px; vertical-align:-2px; display:inline-block;" /> PostgreSQL</span>
-          <span><img src="/icons/git.svg" alt="Git" width="14" height="14" style="margin-right:6px; vertical-align:-2px; display:inline-block;" /> Git</span>
-        </div>
-      </div>
     </div>
 
-    <!-- Part 2: About Content -->
-    <div class="about-content-wrapper" id="about">
-      <!-- Section Header -->
-      <div class="about-header" data-animate="fade-up">
-        <h2 class="about-title">Building Practical<br /> <span class="text-gradient">Software</span></h2>
-      </div>
-
-      <!-- Introduction -->
-      <div class="about-intro" data-animate="fade-up">
-        <p>
-          I build Python APIs for the parts of an application that users depend on, from tracking a support request to handling a transaction retry.
-        </p>
-      </div>
-
-      <!-- Personal Story -->
-      <div class="about-story" data-animate="fade-up">
-        <p>
-          In my support desk project, a background task checks overdue tickets and avoids sending the same alert twice. In my fraud detection project, the API recognizes a repeated request and returns its original decision.
-        </p>
-        <p>
-          I’m continuing to develop my skills in API design, databases, automated testing, and LLM-powered applications. Explore the project repositories for implementation details, setup instructions, and known limitations.
-        </p>
-      </div>
-
-      <!-- Focus Area Badges -->
-      <div class="focus-badges" data-animate="fade-up">
-        <span class="focus-badge">Applied AI / ML</span>
-        <span class="focus-badge">Full Stack</span>
-        <span class="focus-badge">Data Analysis</span>
-        <span class="focus-badge">APIs & Databases</span>
-        <span class="focus-badge">Automation</span>
-      </div>
-
-      <!-- Closing Callout -->
-      <div class="about-callout" data-animate="fade-up">
-        <p>
-          Open to entry-level software, Python development, and AI engineering opportunities.
-        </p>
-      </div>
-    </div>
+    <section id="about" class="about-me" aria-labelledby="about-title">
+      <h2 id="about-title">How I approach a problem</h2>
+      <p>What happens when someone submits the same payment twice? Or when a support ticket stays open past its deadline?</p>
+      <p>In my payment project, retries return the original decision. In my support desk, a Celery task checks the ticket history before it sends another alert. I like working on the details that make software predictable.</p>
+      <a href="#risk-demo">Try the payment rules <ArrowRight size={17} /></a>
+    </section>
   </div>
 </section>

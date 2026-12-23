@@ -123,3 +123,26 @@
     font-size: .9rem;
   }
 }
+
+.showcase { min-height: auto; gap: clamp(2rem, 7vw, 7rem); }
+.showcase-right { min-width: 0; align-self: center; }
+.showcase .hero-content { flex: 0 1 auto; gap: 1.15rem; }
+.showcase .hero-description { max-width: 55ch; margin-top: 1.1rem; font-size: clamp(1rem, 1.45vw, 1.14rem); }
+.showcase .hero-cta a { min-height: 44px; }
+.showcase .badge-status { background: #ebf8f0; border-color: #b6e3cb; color: #165837; }
+.about-me { border-top: 1px solid var(--border-color); padding-top: 1.55rem; display: grid; gap: .8rem; }
+.about-me h2 { font-size: clamp(1.2rem, 2.2vw, 1.65rem); }
+.about-me p { line-height: 1.75; max-width: 65ch; }
+.about-me a { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--accent); width: fit-content; min-height: 44px; }
+.about-me a:hover { text-decoration: underline; }
+@media (min-width: 1025px) {
+  .showcase { padding-inline: clamp(2rem, 5vw, 4rem); }
+  .showcase-left { top: 6.5rem; }
+  .showcase .hero-text h1 { font-size: clamp(3.5rem, 5.5vw, 4.85rem); }
+  .showcase .hero-cta a { padding: .9rem 1.4rem; }
+}
+@media (max-width: 1024px) {
+  .showcase { gap: 2rem; }
+  .showcase .hero-description { text-align: center; }
+  .showcase .about-me { max-width: 60ch; margin: 0 auto; }
+}

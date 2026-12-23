@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-const { title = "Agathamudi Mahesh | Python & Software Developer" } = Astro.props;
+const { title = "Agathamudi Mahesh | Software Developer" } = Astro.props;
 ---
 
 <!DOCTYPE html>
@@ -8,11 +8,13 @@ const { title = "Agathamudi Mahesh | Python & Software Developer" } = Astro.prop
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portfolio of Agathamudi Mahesh, a 2025 CSE graduate focusing on Python, FastAPI, full-stack applications, data analysis, and applied AI." />
+    <meta name="description" content="Explore Agathamudi Mahesh’s software projects in Python, Java and JavaScript. Try a payment risk example, read the source code or view his resume." />
     <title>{title}</title>
     <meta property="og:title" content={title} />
-    <meta property="og:description" content="Explore Python APIs, full-stack projects, and applied ML and data analysis projects." />
+    <meta property="og:description" content="Explore software projects built with FastAPI, Spring Boot, React and Node.js. Try the interactive payment rules." />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://mahesh-portfolio-beta-seven.vercel.app/" />
+    <link rel="canonical" href="https://mahesh-portfolio-beta-seven.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <!-- Prevent flash of wrong theme -->
     <script is:inline>
@@ -29,6 +31,7 @@ const { title = "Agathamudi Mahesh | Python & Software Developer" } = Astro.prop
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#content">Skip to content</a>
     <!-- Cursor glow (desktop only) -->
     <div class="cursor-glow" id="cursorGlow"></div>
 
@@ -133,7 +136,7 @@ const { title = "Agathamudi Mahesh | Python & Software Developer" } = Astro.prop
           let currentSection = "";
 
           sections.forEach((section) => {
-            const sectionTop = section.offsetTop - 150;
+            const sectionTop = section.getBoundingClientRect().top + window.scrollY - 150;
             if (currentScroll >= sectionTop) {
               currentSection = section.getAttribute("id");
             }

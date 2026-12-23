@@ -1,19 +1,24 @@
 ---
+import RiskDemo from "./RiskDemo.astro";
 import ProjectCard from "./ProjectCard.astro";
 import { projects, profile } from "../data/portfolio";
+
+const featured = projects.find((project) => project.id === 8);
+const moreProjects = projects.filter((project) => project !== featured);
 ---
 
 <section class="section projects-section" id="projects" aria-labelledby="projects-title">
   <header class="projects-header-inline">
     <h2 class="section-title" id="projects-title">Featured <span class="highlight">Projects</span></h2>
-    <p>Explore the source code, setup guides, and available demos.</p>
+    <p>Try the payment rules below or explore the code behind each project.</p>
   </header>
+  {featured && <RiskDemo project={featured} />}
   <div class="projects-track">
-    {projects.map((project) => (
+    {moreProjects.map((project) => (
       <ProjectCard {...project} />
     ))}
   </div>
-  <a class="projects-all-link" href={profile.github} target="_blank" rel="noopener noreferrer">
+  <a class="projects-all-link" href={profile.github + "?tab=repositories"} target="_blank" rel="noopener noreferrer">
     View all repositories on GitHub →
   </a>
 </section>

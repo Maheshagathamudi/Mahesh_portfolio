@@ -8,16 +8,28 @@ interface Props {
   github?: string;
   live?: string;
   image: string;
+  id: number;
+  detailPath?: string;
+  detailLabel?: string;
 }
-const { title, description, tags, github, live, image } = Astro.props;
+const { id, title, description, tags, github, live, image, detailPath, detailLabel } = Astro.props;
 ---
 
 <article class="project-card">
-  {image && (
+  {image ? (
     <div class="project-card-image" aria-hidden="true">
       <img src={image} alt="" class="project-img" loading="lazy" decoding="async" />
     </div>
-  )}
+  ) : id === 5 ? (
+    <div class="order-preview">
+      <p>Order lifecycle</p>
+      <ol>
+        <li><span>POST</span><code>/api/order/add</code></li>
+        <li><span>PUT</span><code>/api/order/assign/delivery-person</code></li>
+        <li><span>PUT</span><code>/api/order/update/delivery-status</code></li>
+      </ol>
+    </div>
+  ) : null}
   <div class="project-card-body">
     <h3>{title}</h3>
     <p>{description}</p>
@@ -28,6 +40,11 @@ const { title, description, tags, github, live, image } = Astro.props;
       {github && (
         <a href={github} target="_blank" rel="noopener noreferrer" class="project-link project-link-code" aria-label={`View ${title} on GitHub`}>
           <Github size={16} strokeWidth={2} /> Source code
+        </a>
+      )}
+      {github && detailPath && detailLabel && (
+        <a href={github + "/" + detailPath} class="project-link project-link-code" aria-label={title + " — " + detailLabel}>
+          {detailLabel} ↗
         </a>
       )}
       {live && (

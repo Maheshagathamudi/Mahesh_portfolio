@@ -8,11 +8,13 @@ import Contact from "../components/Contact.astro";
 import Footer from "../components/Footer.astro";
 ---
 
-<BaseLayout title="Agathamudi Mahesh | Python & Software Developer">
+<BaseLayout>
   <Navbar />
-  <Showcase />
-  <Projects />
-  <TechStack />
-  <Contact />
+  <main id="content">
+    <Showcase />
+    <Projects />
+    <TechStack />
+    <Contact />
+  </main>
   <Footer />
 </BaseLayout>
