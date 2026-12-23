@@ -1,4 +1,6 @@
 ---
+import { Github, ExternalLink } from "lucide-astro";
+
 interface Props {
   title: string;
   description: string;
@@ -7,37 +9,32 @@ interface Props {
   live?: string;
   image: string;
 }
-
-const { title, description, github, live, image } = Astro.props;
-import { Github, ExternalLink } from "lucide-astro";
+const { title, description, tags, github, live, image } = Astro.props;
 ---
 
-<article class="project-card" data-animate="fade-up">
-  <div class="project-card-image" aria-hidden="true">
-    {image ? (
-      <img src={image} alt="" class="project-img" loading="lazy" />
-    ) : (
-      <div class="project-image-fallback"></div>
-    )}
-  </div>
-
-  <div class="project-links" aria-label={`${title} links`}>
-    {live ? (
-      <a href={live} target="_blank" rel="noopener noreferrer" class="project-link project-link-live" aria-label={`View live ${title} demo`}>
-        <ExternalLink size={15} strokeWidth={2} />
-        Live Demo
-      </a>
-    ) : null}
-    {github ? (
-      <a href={github} target="_blank" rel="noopener noreferrer" class="project-link project-link-code" aria-label={`View ${title} on GitHub`}>
-        <Github size={15} strokeWidth={2} />
-        GitHub
-      </a>
-    ) : null}
-  </div>
-
+<article class="project-card">
+  {image && (
+    <div class="project-card-image" aria-hidden="true">
+      <img src={image} alt="" class="project-img" loading="lazy" decoding="async" />
+    </div>
+  )}
   <div class="project-card-body">
     <h3>{title}</h3>
     <p>{description}</p>
+    <ul class="project-tags" aria-label="Project technologies">
+      {tags.map((tag) => <li class="project-tag">{tag}</li>)}
+    </ul>
+    <div class="project-links">
+      {github && (
+        <a href={github} target="_blank" rel="noopener noreferrer" class="project-link project-link-code" aria-label={`View ${title} on GitHub`}>
+          <Github size={16} strokeWidth={2} /> Source code
+        </a>
+      )}
+      {live && (
+        <a href={live} target="_blank" rel="noopener noreferrer" class="project-link project-link-live" aria-label={`Open ${title} demo`}>
+          <ExternalLink size={16} strokeWidth={2} /> Demo
+        </a>
+      )}
+    </div>
   </div>
 </article>
