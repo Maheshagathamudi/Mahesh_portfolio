@@ -10,7 +10,7 @@ A personal portfolio for a 2025 Computer Science graduate pursuing entry-level s
 | --- | --- |
 | [Support Ticket Management System](https://github.com/Maheshagathamudi/smart-support-ticket-management-system) | Python, FastAPI, PostgreSQL, JWT, Celery, Redis |
 | [Real-Time Fraud Detection Engine](https://github.com/Maheshagathamudi/fraud-detection-project) | Python, risk rules, optional ML, React, persistence; synthetic data only |
-| [ExpenseIQ](https://github.com/Maheshagathamudi/ExpenseIQ) | React, Express, MongoDB, OCR and CSV import |
+| [ExpenseIQ](https://github.com/Maheshagathamudi/ExpenseIQ) | React, Express, MongoDB, CSV import and spending summaries |
 | [Market Sentiment vs Trader Behavior](https://github.com/Maheshagathamudi/Market-Sentiment-vs-Trader-Behavior) | Python, Pandas, Seaborn, Jupyter |
 
 More work is available on [GitHub](https://github.com/Maheshagathamudi). See each repository for setup instructions and project-specific limitations.

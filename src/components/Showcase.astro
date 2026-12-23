@@ -55,8 +55,21 @@ import { ArrowRight, FileText } from "lucide-astro";
     <div class="hero-content">
       <div class="hero-text" data-animate="fade-up">
         <h1>
-          Software <span>Engineer</span>
+          Python <span>Developer</span>
         </h1>
+      </div>
+
+      <!-- CTAs -->
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">
+          View Projects <ArrowRight size={18} strokeWidth={2.5} />
+        </a>
+        <a href={profile.resumeUrl} target="_blank" rel="noopener" class="btn-outline">
+          <FileText size={18} strokeWidth={2} /> Resume
+        </a>
+        <a href="#contact" class="btn-outline">
+          Contact
+        </a>
       </div>
 
       <!-- Stats -->
@@ -89,19 +102,6 @@ import { ArrowRight, FileText } from "lucide-astro";
           <span><img src="/icons/git.svg" alt="Git" width="14" height="14" style="margin-right:6px; vertical-align:-2px; display:inline-block;" /> Git</span>
         </div>
       </div>
-
-      <!-- CTAs -->
-      <div class="hero-cta" data-animate="fade-up">
-        <a href="#projects" class="btn-primary">
-          View Projects <ArrowRight size={18} strokeWidth={2.5} />
-        </a>
-        <a href={profile.resumeUrl} target="_blank" rel="noopener" class="btn-outline">
-          <FileText size={18} strokeWidth={2} /> Resume
-        </a>
-        <a href="#contact" class="btn-outline">
-          Let's Talk
-        </a>
-      </div>
     </div>
 
     <!-- Part 2: About Content -->
@@ -114,14 +114,14 @@ import { ArrowRight, FileText } from "lucide-astro";
       <!-- Introduction -->
       <div class="about-intro" data-animate="fade-up">
         <p>
-          I’m a 2025 Computer Science graduate focused on entry-level software development, Python, and applied AI.
+          I build Python APIs for the parts of an application that users depend on, from tracking a support request to handling a transaction retry.
         </p>
       </div>
 
       <!-- Personal Story -->
       <div class="about-story" data-animate="fade-up">
         <p>
-          My projects include a role-based customer support API, a synthetic transaction risk engine, a personal finance dashboard, and a market sentiment analysis notebook.
+          In my support desk project, a background task checks overdue tickets and avoids sending the same alert twice. In my fraud detection project, the API recognizes a repeated request and returns its original decision.
         </p>
         <p>
           I’m continuing to develop my skills in API design, databases, automated testing, and LLM-powered applications. Explore the project repositories for implementation details, setup instructions, and known limitations.
