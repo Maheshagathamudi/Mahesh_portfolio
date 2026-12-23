@@ -34,7 +34,7 @@ export const projects = [
     id: 8,
     title: "Real-Time Fraud Detection Engine",
     description:
-      "A transaction risk API with explainable rules, idempotency, an optional ML scoring path, and a monitoring dashboard. Uses synthetic data, not real payment records.",
+      "This API flags large or frequent transactions and handles retries without creating duplicate decisions. The optional ML workflow uses synthetic data.",
     tags: ["Python", "FastAPI", "React", "PostgreSQL", "Redis"],
     category: "ai",
     github: "https://github.com/Maheshagathamudi/fraud-detection-project",
@@ -45,8 +45,8 @@ export const projects = [
     id: 2,
     title: "ExpenseIQ — Personal Finance Dashboard",
     description:
-      "Track transactions and budgets, visualize spending, and import CSV files or receipt images with OCR using a MERN-stack application.",
-    tags: ["React", "Node.js", "Express", "MongoDB", "OCR"],
+      "Import transactions from CSV files, set monthly budgets and see how spending breaks down by category.",
+    tags: ["React", "Node.js", "Express", "MongoDB", "CSV"],
     category: "web",
     github: "https://github.com/Maheshagathamudi/ExpenseIQ",
     live: "https://expense-iq-green.vercel.app",

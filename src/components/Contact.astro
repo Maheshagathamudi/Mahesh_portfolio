@@ -60,21 +60,21 @@ import { ArrowUpRight } from "lucide-astro";
     <!-- Right Column: Sizzle Project Form Card -->
     <div class="contact-form-card" data-animate="fade-left">
       <div class="contact-form-header">
-        <h2>Got a project in mind? <span class="highlight-sizzle">Let's talk.</span></h2>
-        <p>Feel free to contact me if having any questions. I'm available for new projects or just for chatting.</p>
+        <h2>Hiring for your team? <span class="highlight-sizzle">Let's talk.</span></h2>
+        <p>I’m open to entry-level Python, software development and applied AI roles. Send me the job description or ask about a project.</p>
       </div>
 
       <form class="contact-sizzle-form" id="contactForm" data-access-key={profile.web3formsKey}>
         <div class="form-row-sizzle">
-          <input type="text" id="name" name="name" placeholder="Name" required />
-          <input type="email" id="email" name="email" placeholder="Email" required />
+          <input type="text" id="name" name="name" aria-label="Your name" autocomplete="name" placeholder="Your name" required />
+          <input type="email" id="email" name="email" aria-label="Email address" autocomplete="email" placeholder="Email address" required />
         </div>
         
         <div class="form-group-sizzle">
-          <textarea id="message" name="message" placeholder="Work Description..." required></textarea>
+          <textarea id="message" name="message" aria-label="Message" placeholder="Role, project or question" required></textarea>
         </div>
 
-        <button type="submit" class="sizzle-submit-btn">Submit</button>
+        <button type="submit" class="sizzle-submit-btn">Send message</button>
       </form>
 
       <!-- Success message -->
